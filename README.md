@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Test Drive Booking
 
-## Getting Started
+A web app where customers book test drives and a dealership manages its vehicles and bookings.
 
-First, run the development server:
+> **Status:** In progress. This is a learning project, not a real dealership.
+
+## Features (planned)
+
+- [ ] Browse available vehicles
+- [ ] Sign in with GitHub
+- [ ] See free time slots, then book or cancel a test drive
+- [ ] Admin: manage vehicles and opening hours, view the day's bookings
+- [ ] Email confirmation
+- [ ] No double bookings, enforced by the database
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js (React) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Database | PostgreSQL on Neon |
+| ORM | Prisma |
+| Authentication | Auth.js |
+| Email | Resend |
+| Hosting | Vercel |
+
+## Skills this project demonstrates
+
+As each feature is completed, this project shows:
+
+- **Full-stack development:** user interface, server logic and database in one app
+- **Database design:** related tables, constraints and migrations
+- **Concurrency:** preventing two people from booking the same car at the same time
+- **Authentication and authorisation:** separate customer and admin access
+- **API integration:** sending email through a third-party service
+- **Security:** input validation and secrets kept out of the repository
+- **Date and time handling:** storing UTC and displaying South African time
+- **Deployment:** hosting a live app that updates from GitHub
+
+## Data model
+
+| Table | Main fields |
+|---|---|
+| User | id, name, email, role |
+| Vehicle | id, make, model, year |
+| OpeningHours | weekday, opensAt, closesAt |
+| Booking | id, userId, vehicleId, startsAt, endsAt, status |
+
+## Run locally
 
 ```bash
+git clone <your-repo-url>
+cd test-drive-booking
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Environment variables and database setup steps will be added as those features are built. Never commit your `.env` files.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What I learned
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+_To be written as the project grows._
