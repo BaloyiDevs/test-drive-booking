@@ -1,10 +1,15 @@
 // Suspense lets React show a placeholder while data loads
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
 // A separate component that does the database work.
 // "async" lets us "await" the query. It runs on the server only.
 async function VehicleList() {
+
+// Wait here during the build. This runs only for real visitors.
+  await io();
+
   // Like SELECT * FROM "Vehicle" ORDER BY "id"
   const vehicles = await prisma.vehicle.findMany({ orderBy: { id: "asc" } });
 
