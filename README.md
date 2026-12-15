@@ -63,4 +63,15 @@ Environment variables and database setup steps will be added as those features a
 
 ## What I learned
 
-_To be written as the project grows._
+### Keeping the app server and database close together
+
+I chose Frankfurt (`aws-eu-central-1`) for my Neon database, and Frankfurt
+(`fra1`) for my Vercel functions.
+
+The database is queried by the app server, not by the user's browser. A page
+may run several queries, so distance between the server and database adds
+delay each time. Although Vercel offers Cape Town, which is closer to me,
+my server code would then have to reach across continents for every query.
+
+**Trade-off:** South African users are further from the server, but the
+server and database can communicate quickly.

@@ -1,0 +1,17 @@
+// Generates TypeScript code for querying the database
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// A model becomes a table, much like an entity class in Entity Framework
+model Vehicle {
+  id    Int    @id @default(autoincrement()) // primary key, numbered automatically
+  make  String
+  model String
+  year  Int
+}
